@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboards · Spawner Survival</title>
+<meta name="description" content="Spawner Survival leaderboards: money, machines, bosses, blocks mined, mobs killed, playtime and every other Minecraft statistic.">
+<link rel="icon" href="img/spawner-64.png">
+<link rel="apple-touch-icon" href="img/spawner-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script src="stats.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/spawner-64.png" alt="">Spawner Survival</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#bosses">Bosses</a>
+    <a href="stats.html">Stats</a>
+    <a data-map href="#" target="_blank" rel="noopener">Live map</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>🏆 <span class="accent">Leaderboards</span></h2>
+    <p class="sub">Everything from the in-game Statistics screen, ranked across every player on the server. Click a player to see all their stats.
+      <span class="updated" id="updated"></span></p>
+    <div class="podium" id="podium"></div>
+    <div class="statbar">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="search" type="search" placeholder="Find a player…" autocomplete="off">
+    </div>
+    <div class="boards" id="boards"></div>
+  </section>
+</main>
+
+<dialog id="profile"></dialog>
+
+<footer>
+  Spawner Survival · <span data-address>sharpnetnetnet.net</span> · Stats refresh every few minutes. Not affiliated with Mojang or Microsoft.
+</footer>
+</body>
+</html>

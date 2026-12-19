@@ -1,0 +1,49 @@
+# Builds the website and publishes it on GitHub Pages: on every push, and every 10 minutes with fresh stats.
+# Set the repository variable STATS_SOURCE (Settings > Secrets and variables > Actions > Variables) to
+#   http://<server address>:<resource-pack port>/api/stats.json
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the latest stats from the server
+        env:
+          STATS_SOURCE: ${{ vars.STATS_SOURCE }}
+        run: |
+          if [ -z "$STATS_SOURCE" ]; then echo "STATS_SOURCE not set, keeping data/stats.json"; exit 0; fi
+          if curl -fsS --max-time 25 "$STATS_SOURCE" -o /tmp/new.json \
+             && python3 -c "import json,sys; d=json.load(open('/tmp/new.json')); sys.exit(0 if isinstance(d.get('players'), list) else 1)"; then
+            mv /tmp/new.json data/stats.json
+            echo "Stats updated"
+          else
+            echo "Server didn't answer, keeping the last stats"
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

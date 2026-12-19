@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spawner Survival: a Minecraft server</title>
+<meta name="description" content="Spawner Survival: a Minecraft survival server with a spawner economy, machines, minions, nine custom bosses and mythical weapons. Join at sharpnetnetnet.net">
+<meta property="og:title" content="Spawner Survival">
+<meta property="og:description" content="Survival with a spawner economy, machines, minions, 9 custom bosses and mythical weapons. Join at sharpnetnetnet.net">
+<meta property="og:image" content="img/logo-big.png">
+<link rel="icon" href="img/spawner-64.png">
+<link rel="apple-touch-icon" href="img/spawner-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/spawner-64.png" alt="">Spawner Survival</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#bosses">Bosses</a>
+    <a href="stats.html">Stats</a>
+    <a data-map href="#" target="_blank" rel="noopener">Live map</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <img class="logo" src="img/logo-big.png" alt="Spawner Survival">
+  <p class="tag">Survival, with a twist: buy spawners, build machines that sell for you, hire minions, and hunt nine custom bosses for mythical weapons.</p>
+  <div class="join">
+    <span class="addr" data-address>sharpnetnetnet.net</span>
+    <button class="btn" data-copy>Copy IP</button>
+  </div>
+  <div class="row">
+    <a class="btn blue" data-map href="#" target="_blank" rel="noopener">🗺️ Open the live map</a>
+    <a class="btn ghost" href="stats.html">🏆 Leaderboards</a>
+  </div>
+  <div id="status" class="status"><span class="dot"></span>Checking the server…</div>
+  <div id="online-list"></div>
+</div>
+
+<main>
+  <section>
+    <h2>How to <span class="accent">join</span></h2>
+    <p class="sub">Java Edition 1.21.11. No mods needed: the server sends you its resource pack when you join.</p>
+    <div class="steps">
+      <div class="card"><h3>Add the server</h3><p>Multiplayer → Add Server → type <b data-address>sharpnetnetnet.net</b>.</p></div>
+      <div class="card"><h3>Accept the pack</h3><p>Say yes to the resource pack: it adds the machines, bosses, weapons and the Phone.</p></div>
+      <div class="card"><h3>Get started</h3><p>Open your Phone, check <b>/shop</b> for spawners and <b>/recipes</b> for everything you can build.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's <span class="accent">different</span> here</h2>
+    <p class="sub">It's normal survival underneath. On top of that:</p>
+    <div class="grid">
+      <div class="card"><div class="ico">💰</div><h3>Spawner economy</h3><p>Buy spawners with real in-game money, upgrade them, and sell what they drop. Prices move with the market, so check <b>/market</b>.</p></div>
+      <div class="card"><div class="ico">⚙️</div><h3>Machines</h3><p>Conveyor belts, loaders, splitters, funnels, collectors and sell bins. Build a farm that runs and sells by itself.</p></div>
+      <div class="card"><div class="ico">⛏️</div><h3>Minions</h3><p>Set up a Miner or Lumberjack camp and it works while you play. Upgrade their range, speed and bags.</p></div>
+      <div class="card"><div class="ico">📱</div><h3>The Phone</h3><p>Your balance, a live map of the area, your machines and more, right in your hand.</p></div>
+      <div class="card"><div class="ico">🧲</div><h3>Chunk Loaders</h3><p>Keep your farms running when you walk away.</p></div>
+      <div class="card"><div class="ico">👹</div><h3>Nine custom bosses</h3><p>Each with its own model, moves, animated boss bar and loot. Beat them for Eye Fragments.</p></div>
+      <div class="card"><div class="ico">🌀</div><h3>A locked End</h3><p>The End Portal needs twelve Eyes, and the boss Eyes come from boss fights. The whole server works together to open it.</p></div>
+      <div class="card"><div class="ico">🗡️</div><h3>Mythical weapons</h3><p>Rare boss drops with a special move each: meteors, lightning, ice spikes, soul fire and more.</p></div>
+      <div class="card"><div class="ico">📖</div><h3>Recipe book</h3><p><b>/recipes</b> shows every item and how to make it. Got JEI, REI or EMI? The recipes show up there too.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>Teleport requests</h3><p><b>/tpa</b> a friend, they <b>/tpaccept</b>. Proximity voice chat works too if you have the mod.</p></div>
+    </div>
+  </section>
+
+  <section id="bosses">
+    <h2>The <span class="accent">bosses</span></h2>
+    <p class="sub">Summon them with a Relic or meet them in the wild. Each one can drop its own mythical weapon.</p>
+    <div class="bosses" id="boss-grid"></div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div>
+        <h2>Minions that <span class="accent">work for you</span></h2>
+        <p class="sub">Place a camp and your Miner digs stone and ore while your Lumberjack clears the trees. Their huts show on the live map too.</p>
+      </div>
+      <img src="img/camps.png" alt="Miner and Lumberjack camps">
+    </div>
+  </section>
+
+  <section>
+    <h2>The <span class="accent">live map</span></h2>
+    <div class="mapbox">
+      <div>
+        <p>Fly over the whole world in 3D, with everyone's machines and camps on it.</p>
+        <a class="btn blue" data-map href="#" target="_blank" rel="noopener">🗺️ Open the live map</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Spawner Survival · <span data-address>sharpnetnetnet.net</span> · Not affiliated with Mojang or Microsoft.
+</footer>
+
+<script>
+const BOSSES = [
+  ["ogre", "Grukk the Ogre Warlord", "#7fbf3a", "Grukk's Bonecrusher", "Earthshatter: a shockwave that throws mobs into the air."],
+  ["pharaoh", "Ankh-Ra the Sand Pharaoh", "#e7b733", "Sunstaff of Ankh-Ra", "Solar Lance: a beam of sunlight that burns."],
+  ["yeti", "Frostmaw the Yeti", "#a8e8ff", "Frostbite", "Glacial Nova: ice spikes that freeze everything near you."],
+  ["hag", "Mother Mire the Bog Hag", "#9dff5a", "Mirewood Staff", "Hexbolt: a seeking hex that bursts into poison."],
+  ["serpent", "Vexa the Emerald Wyrm", "#47a052", "Venomfang", "Viper Strike: dash through enemies and poison them."],
+  ["roc", "Stormwing the Roc", "#9ff0ff", "Stormcaller", "Thunderstrike: lightning that jumps between mobs."],
+  ["geode", "The Geode Colossus", "#c77dff", "Prism Blade", "Crystal Rift: a line of crystal spikes."],
+  ["behemoth", "The Inferno Behemoth", "#ff7a1a", "Inferno Cleaver", "Meteor Fall: three meteors from the sky."],
+  ["reaper", "The Soul Reaper", "#40d9ff", "Soul Harvester", "Soul Reap: a spinning sweep that heals you."],
+];
+const g = document.getElementById("boss-grid");
+for (const [id, name, c, w, move] of BOSSES) {
+  const d = document.createElement("div");
+  d.className = "boss";
+  d.style.setProperty("--c", c);
+  d.innerHTML = `<div class="pics"><img class="b" src="img/boss_${id}.png" alt="${name}"><img class="w" src="img/weapon_${id}.png" alt="${w}"></div>
+    <h3>${name}</h3><div class="wn">Drops: ${w}</div><p>${move}</p>`;
+  g.append(d);
+}
+</script>
+</body>
+</html>
